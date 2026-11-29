@@ -74,8 +74,8 @@ export default function RootLayout({
     >
       <body>
         <ThemeProviders>
-          {/* Single left-edge guide line */}
-          <div className="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full md:w-[768px] border-l border-white/[0.15] pointer-events-none z-0" aria-hidden="true" />
+          {/* Double track — two rails 20px apart, train runs between them */}
+          <div className="fixed inset-y-0 hidden md:block pointer-events-none z-0" style={{ left: 'calc(50% - 394px)', width: '20px', borderLeft: '1px solid rgba(255,255,255,0.18)', borderRight: '1px solid rgba(255,255,255,0.18)' }} aria-hidden="true" />
           <TrainOnLine />
           {children}
           <Footer />
