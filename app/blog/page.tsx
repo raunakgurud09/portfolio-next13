@@ -133,11 +133,10 @@ const FeaturedBlog = ({ blog, authors }: FeatureBlogProps) => {
       <div className="grid grid-8 lg:grid-cols-2 lg:gap-16 p-8  my-1 md:my-6">
         <div className="relative w-full aspect-[2/1] lg:aspect-[3/2] overflow-auto rounded-lg border-[0.1px] border-white/10">
           <Image
-            src={(blog.image ? blog.image : blog.image)}
-            layout="fill"
-            objectFit="cover"
+            src={blog.image}
+            fill
             alt="blog thumbnail"
-            className="hover: "
+            className="object-cover"
           />
         </div>
         <div className="flex h-full bg-blu-200/10 justify-center flex-col space-y-2 ">

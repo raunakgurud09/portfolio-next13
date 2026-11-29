@@ -51,7 +51,7 @@ const PostLayout = async ({ params }: { params: { slug: string } }) => {
           <div className="mt-4 flex space-x-4">
             {authors.map((author) =>
               author ? (
-                <AuthorCard author={author} />
+                <AuthorCard key={author._id} author={author} />
               ) : null
             )}
           </div>
