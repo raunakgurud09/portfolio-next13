@@ -13,33 +13,27 @@ function Planet() {
   })
 
   return (
-    // position[1.2, 0, 0]: right of center but within frustum at fov=55
-    <group position={[1.2, 0.2, 0]}>
-      {/* Core planet — dark ocean blue */}
+    <group position={[1.6, -0.2, 0]}>
+      {/* Core planet */}
       <mesh ref={planetRef}>
-        <sphereGeometry args={[1.9, 64, 64]} />
-        <meshStandardMaterial color="#0d1f35" roughness={0.85} metalness={0.05} />
-      </mesh>
-
-      {/* Outer atmosphere — wide halo, back-facing */}
-      <mesh scale={1.12}>
-        <sphereGeometry args={[1.9, 32, 32]} />
+        <sphereGeometry args={[1.65, 64, 64]} />
         <meshStandardMaterial
-          color="#2a7fc9"
-          transparent
-          opacity={0.08}
-          side={THREE.BackSide}
-          depthWrite={false}
+          color="#1a4a7a"
+          emissive="#050e1a"
+          emissiveIntensity={1}
+          roughness={0.75}
+          metalness={0.05}
         />
       </mesh>
 
-      {/* Inner rim glow — front-facing thin shell */}
-      <mesh scale={1.03}>
-        <sphereGeometry args={[1.9, 32, 32]} />
+      {/* Atmosphere glow */}
+      <mesh scale={1.12}>
+        <sphereGeometry args={[1.65, 32, 32]} />
         <meshStandardMaterial
-          color="#5bb8ff"
+          color="#2a7fc9"
           transparent
-          opacity={0.05}
+          opacity={0.12}
+          side={THREE.BackSide}
           depthWrite={false}
         />
       </mesh>
@@ -50,11 +44,14 @@ function Planet() {
 function Scene() {
   return (
     <>
-      <ambientLight intensity={0.1} />
-      {/* Primary blue key light from upper-left */}
-      <pointLight position={[-5, 5, 3]} color="#5ba4ff" intensity={12} />
-      {/* Subtle warm fill from opposite side */}
-      <pointLight position={[5, -3, -3]} color="#ffffff" intensity={0.4} />
+      {/* Ambient keeps dark side from going full black */}
+      <ambientLight intensity={0.6} />
+
+      {/* Key light — physical units: intensity 150 at ~8 units = visible illuminance */}
+      <pointLight position={[-4, 4, 4]} color="#88c4ff" intensity={150} />
+
+      {/* Warm fill from opposite side */}
+      <pointLight position={[4, -2, -4]} color="#ffffff" intensity={10} />
 
       <Stars
         radius={100}
@@ -82,7 +79,12 @@ export default function HeroPlanet() {
         height: "100%",
         pointerEvents: "none",
       }}
-      gl={{ alpha: true, antialias: true }}
+      gl={{
+        alpha: true,
+        antialias: true,
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.2,
+      }}
       dpr={[1, 1.5]}
     >
       <Scene />
