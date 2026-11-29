@@ -10,6 +10,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 import Footer from '@/components/footer'
 import ThemeProviders from '../components/theme-provider'
+import TrainOnLine from '@/components/train-on-line'
 
 
 export const metadata: Metadata = {
@@ -75,6 +76,7 @@ export default function RootLayout({
         <ThemeProviders>
           {/* Single left-edge guide line */}
           <div className="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full md:w-[768px] border-l border-white/[0.15] pointer-events-none z-0" aria-hidden="true" />
+          <TrainOnLine />
           {children}
           <Footer />
         </ThemeProviders>
