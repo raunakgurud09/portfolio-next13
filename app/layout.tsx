@@ -73,8 +73,8 @@ export default function RootLayout({
     >
       <body>
         <ThemeProviders>
-          {/* Vertical grid lines flanking the content column */}
-          <div className="fixed inset-y-0 left-1/2 -translate-x-1/2 w-full md:w-[768px] border-l border-r border-white/[0.08] pointer-events-none z-0" />
+          {/* Full-viewport vertical grid — lines every 256px */}
+          <div className="vertical-grid" aria-hidden="true" />
           {children}
           <Footer />
         </ThemeProviders>
