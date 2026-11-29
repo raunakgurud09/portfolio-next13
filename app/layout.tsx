@@ -8,7 +8,6 @@ import { Inter } from 'next/font/google'
 
 const inter = Inter({ subsets: ['latin'] })
 
-import Header from '@/components/header'
 import Footer from '@/components/footer'
 import ThemeProviders from '../components/theme-provider'
 
@@ -74,7 +73,6 @@ export default function RootLayout({
     >
       <body>
         <ThemeProviders>
-          <Header />
           {children}
           <Footer />
         </ThemeProviders>
