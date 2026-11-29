@@ -7,45 +7,40 @@ import * as THREE from "three"
 
 function Planet() {
   const planetRef = useRef<THREE.Mesh>(null)
-  const atmosphereRef = useRef<THREE.Mesh>(null)
 
   useFrame(() => {
-    if (planetRef.current) {
-      planetRef.current.rotation.y += 0.0008
-    }
+    if (planetRef.current) planetRef.current.rotation.y += 0.0008
   })
 
   return (
-    <group position={[2.2, 0, 0]}>
-      {/* Core planet */}
+    // position[1.2, 0, 0]: right of center but within frustum at fov=55
+    <group position={[1.2, 0.2, 0]}>
+      {/* Core planet — dark ocean blue */}
       <mesh ref={planetRef}>
-        <sphereGeometry args={[1.8, 64, 64]} />
-        <meshStandardMaterial
-          color="#0a0d1a"
-          roughness={0.9}
-          metalness={0.05}
-        />
+        <sphereGeometry args={[1.9, 64, 64]} />
+        <meshStandardMaterial color="#0d1f35" roughness={0.85} metalness={0.05} />
       </mesh>
 
-      {/* Atmosphere glow — additive blending gives the rim light effect */}
-      <mesh ref={atmosphereRef} scale={1.08}>
-        <sphereGeometry args={[1.8, 32, 32]} />
+      {/* Outer atmosphere — wide halo, back-facing */}
+      <mesh scale={1.12}>
+        <sphereGeometry args={[1.9, 32, 32]} />
         <meshStandardMaterial
-          color="#1a6fa8"
+          color="#2a7fc9"
           transparent
-          opacity={0.06}
+          opacity={0.08}
           side={THREE.BackSide}
+          depthWrite={false}
         />
       </mesh>
 
-      {/* Thin bright rim */}
-      <mesh scale={1.04}>
-        <sphereGeometry args={[1.8, 32, 32]} />
+      {/* Inner rim glow — front-facing thin shell */}
+      <mesh scale={1.03}>
+        <sphereGeometry args={[1.9, 32, 32]} />
         <meshStandardMaterial
-          color="#4fc3f7"
+          color="#5bb8ff"
           transparent
-          opacity={0.04}
-          side={THREE.FrontSide}
+          opacity={0.05}
+          depthWrite={false}
         />
       </mesh>
     </group>
@@ -55,23 +50,20 @@ function Planet() {
 function Scene() {
   return (
     <>
-      {/* Ambient — very dim, keeps the dark side visible but barely */}
-      <ambientLight intensity={0.04} />
-
-      {/* Key light — blue from upper-left, creates the lit crescent */}
-      <pointLight position={[-6, 4, 4]} color="#6ab4ff" intensity={6} />
-
-      {/* Fill light — slightly warm, opposite side, almost nothing */}
-      <pointLight position={[6, -2, -4]} color="#ffffff" intensity={0.3} />
+      <ambientLight intensity={0.1} />
+      {/* Primary blue key light from upper-left */}
+      <pointLight position={[-5, 5, 3]} color="#5ba4ff" intensity={12} />
+      {/* Subtle warm fill from opposite side */}
+      <pointLight position={[5, -3, -3]} color="#ffffff" intensity={0.4} />
 
       <Stars
-        radius={120}
-        depth={60}
-        count={1800}
+        radius={100}
+        depth={50}
+        count={2000}
         factor={3}
         saturation={0}
         fade
-        speed={0.3}
+        speed={0.4}
       />
 
       <Planet />
@@ -82,12 +74,15 @@ function Scene() {
 export default function HeroPlanet() {
   return (
     <Canvas
-      camera={{ position: [0, 0, 7], fov: 42 }}
+      camera={{ position: [0, 0, 7], fov: 55 }}
       style={{
         position: "absolute",
         inset: 0,
+        width: "100%",
+        height: "100%",
         pointerEvents: "none",
       }}
+      gl={{ alpha: true, antialias: true }}
       dpr={[1, 1.5]}
     >
       <Scene />

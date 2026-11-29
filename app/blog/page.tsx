@@ -18,15 +18,6 @@ import { useCallback, useEffect, useState } from "react"
 import { Search } from "lucide-react"
 
 
-export function generateStaticParams() {
-  return allPosts.map((post) => {
-    return {
-      slug: post?.slugAsParams.split("/"),
-    }
-  }
-  )
-}
-
 
 export default function BlogPage({ params }: PostPageProps) {
 
