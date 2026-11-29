@@ -1,5 +1,15 @@
+"use client"
+
+import { motion } from "framer-motion"
+
 export const About = () => (
-  <section className="flex flex-col space-y-3 px-4 max-w-xl">
+  <motion.section
+    className="flex flex-col space-y-3 px-4 max-w-xl"
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, ease: "easeOut" }}
+    viewport={{ once: true, margin: "-60px" }}
+  >
     <h3 className="text-xs font-mono text-white/30 uppercase tracking-widest">Background</h3>
     <p className="text-white/70 font-light leading-relaxed">
       Software engineer at{" "}
@@ -21,5 +31,5 @@ export const About = () => (
       I like building things that work and look good doing it.
       Outside of code: walking, friends, swimming.
     </p>
-  </section>
+  </motion.section>
 )
