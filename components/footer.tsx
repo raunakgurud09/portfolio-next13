@@ -1,70 +1,21 @@
-
-// export default function Footer() {
-//   return (
-//     <footer className="w-full  px-4 py-2 flex justify-between">
-//       footer
-//     </footer>
-//   )
-// }
-
-import Signature from './signature'
-import Socials from './socials'
-
-const footer = [
-  {
-    heading: 'Socials',
-    options: [
-      {
-        url: 'https://github.com/raunakgurud09',
-        name: 'Github',
-      },
-      {
-        url: 'https://instagram.com/raunak_gurud',
-        name: 'Instagram',
-      },
-      {
-        url: 'https://github.com/raunakgurud09',
-        name: 'Linkedin',
-      },
-      {
-        url: 'https://github.com/raunakgurud09',
-        name: 'Twitter',
-      },
-      {
-        url: 'mailto:raunakgurud2121@gmail.com',
-        name: 'Mail',
-      },
-      {
-        url: 'https://raunakgurud.hashnode.dev',
-        name: 'Hashnode',
-      },
-    ],
-  },
-
-  {
-    heading: 'Random',
-    options: [
-      {
-        url: 'https://github.com/raunakgurud09',
-        name: 'Source code',
-      },
-      {
-        url: '/sitemap.xml',
-        name: 'Sitemap',
-      },
-    ],
-  },
-]
+import { links } from "@/data/link"
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-
-    <footer className="w-full mt-2 mb-20 border-t border-t-border px-4 py-2 flex justify-center items-center text-sm text-400">
-      <div className="max-w-[1360px] flex flex-col py-4 justify-center items-center">
-        <Socials />
-        <p>&#169; {year} Raunak Gurud</p>
+    <footer className="w-full border-t border-white/5 mt-8">
+      <div className="w-full md:w-[768px] mx-auto px-4 md:px-0 py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="flex items-center space-x-4 text-xs text-white/30">
+          <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">GitHub</a>
+          <span>·</span>
+          <a href={links.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">Twitter</a>
+          <span>·</span>
+          <a href={links.linkedIn} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">LinkedIn</a>
+          <span>·</span>
+          <a href="mailto:raunakgurud2121@gmail.com" className="hover:text-white transition-colors duration-200">Email</a>
+        </div>
+        <p className="text-xs text-white/20">© {year} Raunak Gurud</p>
       </div>
     </footer>
   )
