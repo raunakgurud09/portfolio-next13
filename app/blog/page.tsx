@@ -24,7 +24,14 @@ export default function BlogPage() {
     : allSortedPosts
 
   return (
-    <div className="w-full md:w-[768px] mx-auto px-4 md:px-0 py-20 space-y-8">
+    <div className="w-full md:w-[768px] mx-auto px-4 md:px-0 py-16 space-y-8">
+
+      <Link
+        href="/"
+        className="text-xs text-white/30 hover:text-white/70 transition-colors duration-200 font-mono tracking-wider block"
+      >
+        ← Home
+      </Link>
 
       <motion.div
         className="flex flex-col space-y-3"
