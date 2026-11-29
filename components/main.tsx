@@ -5,7 +5,7 @@ import { links } from "@/data/link"
 
 export default function Main() {
   return (
-    <section className="relative w-full min-h-[90vh] flex items-center px-4 md:px-0">
+    <section className="relative w-full pt-28 pb-20 flex items-center px-4 md:px-0">
       <div className="flex flex-col space-y-5 max-w-lg">
         <motion.h1
           className="text-4xl md:text-6xl font-bold tracking-tight text-white"
