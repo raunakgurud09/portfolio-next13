@@ -4,70 +4,60 @@ import { useScroll, useTransform, motion } from "framer-motion"
 
 function TrainSVG() {
   return (
+    // 28px wide — body overhangs 4px beyond each rail (rails at x=4 and x=24)
     <svg
-      width="20"
-      height="84"
-      viewBox="0 0 20 84"
+      width="28"
+      height="44"
+      viewBox="0 0 28 44"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* ── Car 1 — Locomotive ── */}
-      <rect x="2" y="1" width="16" height="36" rx="3"
+      {/* Body — wider than the track gauge, overhangs rails */}
+      <rect x="1" y="1" width="26" height="42" rx="4"
         fill="white" fillOpacity="0.06"
         stroke="white" strokeWidth="1.2" strokeOpacity="0.55" />
+
       {/* Front cab window */}
-      <rect x="5" y="3.5" width="10" height="7" rx="1.5"
+      <rect x="6" y="4" width="16" height="9" rx="2"
         fill="white" fillOpacity="0.15"
         stroke="white" strokeWidth="0.7" strokeOpacity="0.3" />
-      {/* Centre stripe */}
-      <line x1="2" y1="22" x2="18" y2="22" stroke="white" strokeOpacity="0.15" strokeWidth="1" />
+
+      {/* Body divider */}
+      <line x1="1" y1="27" x2="27" y2="27"
+        stroke="white" strokeOpacity="0.15" strokeWidth="1" />
+
       {/* Rear window */}
-      <rect x="6" y="27" width="8" height="5" rx="1"
-        fill="white" fillOpacity="0.08"
+      <rect x="8" y="31" width="12" height="7" rx="1.5"
+        fill="white" fillOpacity="0.1"
         stroke="white" strokeWidth="0.7" strokeOpacity="0.25" />
-      {/* Wheels — sit on the rails */}
-      <rect x="0"  y="8"  width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
-      <rect x="18" y="8"  width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
-      <rect x="0"  y="26" width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
-      <rect x="18" y="26" width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
 
-      {/* ── Coupling ── */}
-      <rect x="8" y="38" width="4" height="8" rx="1" fill="white" fillOpacity="0.1" stroke="white" strokeWidth="0.6" strokeOpacity="0.2" />
-
-      {/* ── Car 2 — Passenger ── */}
-      <rect x="2" y="47" width="16" height="36" rx="3"
-        fill="white" fillOpacity="0.06"
-        stroke="white" strokeWidth="1.2" strokeOpacity="0.55" />
-      {/* Window pairs — left column */}
-      <rect x="3.5" y="51"   width="4.5" height="4" rx="1" fill="white" fillOpacity="0.15" />
-      <rect x="3.5" y="60.5" width="4.5" height="4" rx="1" fill="white" fillOpacity="0.15" />
-      <rect x="3.5" y="70"   width="4.5" height="4" rx="1" fill="white" fillOpacity="0.15" />
-      {/* Window pairs — right column */}
-      <rect x="12" y="51"   width="4.5" height="4" rx="1" fill="white" fillOpacity="0.15" />
-      <rect x="12" y="60.5" width="4.5" height="4" rx="1" fill="white" fillOpacity="0.15" />
-      <rect x="12" y="70"   width="4.5" height="4" rx="1" fill="white" fillOpacity="0.15" />
-      {/* Waist stripe */}
-      <line x1="2" y1="58" x2="18" y2="58" stroke="white" strokeOpacity="0.15" strokeWidth="1" />
-      {/* Wheels */}
-      <rect x="0"  y="54" width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
-      <rect x="18" y="54" width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
-      <rect x="0"  y="72" width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
-      <rect x="18" y="72" width="2" height="5" rx="1" fill="white" fillOpacity="0.45" />
+      {/* Wheels — centred on the rail lines (x=4 left rail, x=24 right rail) */}
+      <rect x="1.5" y="9"  width="5" height="6" rx="1.2" fill="white" fillOpacity="0.45" />
+      <rect x="21.5" y="9"  width="5" height="6" rx="1.2" fill="white" fillOpacity="0.45" />
+      <rect x="1.5" y="29" width="5" height="6" rx="1.2" fill="white" fillOpacity="0.45" />
+      <rect x="21.5" y="29" width="5" height="6" rx="1.2" fill="white" fillOpacity="0.45" />
     </svg>
   )
 }
 
 export default function TrainOnLine() {
   const { scrollYProgress } = useScroll()
-  const y = useTransform(scrollYProgress, [0, 1], ["6vh", "82vh"])
+
+  // Move from top to ~80 vh, then stop
+  const y = useTransform(scrollYProgress, [0, 0.9], ["6vh", "78vh"])
+
+  // Fade out as it approaches the footer illustration
+  const opacity = useTransform(scrollYProgress, [0.75, 0.9], [1, 0])
 
   return (
     <motion.div
       className="fixed hidden md:block pointer-events-none z-10"
       style={{
         y,
-        left: "calc(50% - 394px)",
+        opacity,
+        // 4px overhang to the left of the left rail
+        left: "calc(50% - 394px - 4px)",
       }}
     >
       <TrainSVG />
