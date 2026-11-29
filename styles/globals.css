@@ -104,17 +104,4 @@ li {
   background: #5c636e;
 }
 
-.vertical-grid {
-  position: fixed;
-  inset: 0;
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0px,
-    transparent 255px,
-    rgba(255, 255, 255, 0.07) 255px,
-    rgba(255, 255, 255, 0.07) 256px
-  );
-  pointer-events: none;
-  z-index: 0;
-}
 
