@@ -22,7 +22,7 @@ export default function Main() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
         >
-          Software engineer. Building products end-to-end.
+          Full stack engineer. TypeScript · distributed systems.
         </motion.p>
 
         <motion.div
