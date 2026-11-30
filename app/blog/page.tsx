@@ -24,7 +24,7 @@ export default function BlogPage() {
     : allSortedPosts
 
   return (
-    <div className="w-full md:w-[768px] mx-auto px-4 md:px-0 py-16 space-y-8">
+    <div className="w-full md:w-[768px] mx-auto px-4 md:pl-8 py-16 space-y-8">
 
       <Link
         href="/"

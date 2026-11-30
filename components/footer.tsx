@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="w-full mt-16">
 
       {/* Links */}
-      <div className="w-full md:w-[768px] mx-auto px-4 md:px-0 py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-t border-white/5">
+      <div className="w-full md:w-[768px] mx-auto px-4 md:pl-8 py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-t border-white/5">
         <div className="flex items-center space-x-4 text-xs text-white/30">
           <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">GitHub</a>
           <span>·</span>
