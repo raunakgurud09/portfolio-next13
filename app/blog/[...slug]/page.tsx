@@ -70,19 +70,7 @@ export default async function PostLayout({ params }: PostPageProps) {
       <div className="border-t border-white/5" />
 
       {/* Content */}
-      <div className="prose prose-invert prose-sm md:prose-base max-w-none
-        prose-headings:text-white prose-headings:font-semibold prose-headings:tracking-tight
-        prose-p:text-white/70 prose-p:leading-relaxed prose-p:font-light
-        prose-a:text-white prose-a:underline prose-a:underline-offset-2
-        prose-code:text-white/80 prose-code:bg-white/5 prose-code:px-1 prose-code:py-0.5 prose-code:rounded
-        prose-pre:bg-white/5 prose-pre:border prose-pre:border-white/5
-        prose-strong:text-white prose-strong:font-medium
-        prose-li:text-white/70 prose-li:font-light
-        prose-hr:border-white/10
-        prose-blockquote:border-l-white/20 prose-blockquote:text-white/50"
-      >
-        <Mdx code={post.body.code} />
-      </div>
+      <Mdx code={post.body.code} />
 
     </article>
   )
