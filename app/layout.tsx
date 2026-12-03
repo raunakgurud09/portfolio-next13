@@ -1,6 +1,6 @@
 import '@/styles/globals.css'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
 import { siteConfig } from '@/config/site'
 
@@ -32,10 +32,6 @@ export const metadata: Metadata = {
     },
   ],
   creator: "raunakgurud",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
-  ],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -60,6 +56,13 @@ export const metadata: Metadata = {
 }
 
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "white" },
+    { media: "(prefers-color-scheme: dark)", color: "black" },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -70,6 +73,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={` scroll-smooth`}
       lang="en"
+      data-scroll-behavior="smooth"
     >
       <body>
         <ThemeProviders>

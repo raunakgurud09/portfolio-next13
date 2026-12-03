@@ -6,15 +6,15 @@ import Link from "next/link"
 import Image from "next/image"
 
 interface PostPageProps {
-  params: { slug: string[] }
+  params: Promise<{ slug: string[] }>
 }
 
-async function getPostFromParams(params: any) {
-  const slug = params?.slug?.join("/")
+async function getPostFromParams(params: PostPageProps["params"]) {
+  const slug = (await params)?.slug?.join("/")
   return allPosts.find((post) => post.slugAsParams === slug) ?? null
 }
 
-export async function generateStaticParams(): Promise<PostPageProps["params"][]> {
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return allPosts.map((post) => ({
     slug: post?.slugAsParams.split("/"),
   }))
