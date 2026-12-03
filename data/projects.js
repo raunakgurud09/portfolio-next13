@@ -1,13 +1,23 @@
 export const projects = [
   {
+    _id: 6,
+    date: "Dec 2026",
+    name: "Pixel World",
+    live_website: "https://raunakgurud09.github.io/pixel-world/",
+    github: "https://github.com/raunakgurud09/pixel-world",
+    brief:
+      "An endless, procedurally generated 3D world in the browser. Chunk meshes are built in Web Workers, with custom GLSL shaders for sky, water and particles, and a Bayer-dithered low-res render pass for the pixel look.",
+    skills: ["three.js", "GLSL", "Web Workers"],
+  },
+  {
     _id: 1,
     date: "Dec 2023 - ongoing",
     name: "Realtime.io",
     live_website: "https://realtimeio.vercel.app",
     github: "https://github.com/raunakgurud09/realtime",
     brief:
-      "Real-time chat scaled with WebSocket, Redis pub/sub, and Kafka. Goes beyond the basic — implements horizontal scaling across multiple Node servers via Redis, with Kafka handling the event stream.",
-    skills: ["TypeScript", "Socket.IO", "Redis", "Kafka", "React"],
+      "Real-time chat and video calls. Messages are saved over REST and pushed through Socket.IO rooms, calls connect peer to peer over WebRTC, and a Redis pub/sub branch lets more than one server share events.",
+    skills: ["TypeScript", "Socket.IO", "WebRTC", "Redis", "React"],
   },
   {
     _id: 2,
