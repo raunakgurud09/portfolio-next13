@@ -10,7 +10,7 @@ export default function Main() {
       <div className="flex flex-col max-w-lg">
 
         <motion.p
-          className="text-[10px] font-mono text-white/20 tracking-widest mb-5"
+          className="text-[10px] font-mono text-white/40 tracking-widest mb-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.05 }}
@@ -26,7 +26,7 @@ export default function Main() {
         >
           <span className="text-white">Raunak</span>
           <br />
-          <span className="text-white/35">Gurud</span>
+          <span className="text-white/40">Gurud</span>
         </motion.h1>
 
         <motion.p
@@ -39,15 +39,15 @@ export default function Main() {
         </motion.p>
 
         <motion.div
-          className="flex items-center space-x-4 text-xs text-white/35 mt-8"
+          className="flex items-center space-x-4 text-xs text-white/40 mt-8"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
         >
           <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">GitHub</a>
-          <span className="text-white/15">·</span>
+          <span className="text-white/20">·</span>
           <a href={links.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">Twitter</a>
-          <span className="text-white/15">·</span>
+          <span className="text-white/20">·</span>
           <a href={links.linkedIn} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">LinkedIn</a>
         </motion.div>
 

@@ -8,16 +8,16 @@ import { MdxCard } from "@/components/mdx-card"
 
 const components = {
   h1: ({ ...props }: any) => (
-    <h1 className="mt-10 mb-4 text-2xl md:text-3xl font-semibold tracking-tight text-white" {...props} />
+    <h1 className="mt-10 mb-4 text-2xl md:text-3xl font-medium tracking-tight text-white" {...props} />
   ),
   h2: ({ ...props }: any) => (
-    <h2 className="mt-10 mb-3 text-xl md:text-2xl font-semibold tracking-tight text-white" {...props} />
+    <h2 className="mt-10 mb-3 text-xl md:text-2xl font-medium tracking-tight text-white" {...props} />
   ),
   h3: ({ ...props }: any) => (
-    <h3 className="mt-8 mb-2 text-lg font-semibold text-white" {...props} />
+    <h3 className="mt-8 mb-2 text-lg font-medium text-white" {...props} />
   ),
   h4: ({ ...props }: any) => (
-    <h4 className="mt-6 mb-2 text-base font-semibold text-white" {...props} />
+    <h4 className="mt-6 mb-2 text-base font-medium text-white" {...props} />
   ),
   p: ({ ...props }: any) => (
     <p className="mt-5 text-white/70 font-light leading-relaxed" {...props} />

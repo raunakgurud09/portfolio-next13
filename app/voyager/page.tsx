@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   description: "The farthest thing humans have ever sent anywhere: where it is, what it carries, and what happens next.",
 }
 
-const LABEL = "text-[10px] font-mono text-white/20 tracking-widest"
+const LABEL = "text-[10px] font-mono text-white/40 tracking-widest"
 
 export default function VoyagerPage() {
   return (
-    <div className="w-full md:w-[768px] mx-auto px-6 md:px-8 py-16 pb-32">
+    <div className="w-full md:w-[768px] mx-auto px-6 md:px-8 py-16 pb-8">
       <Link
         href="/"
         className="text-xs text-white/30 hover:text-white/70 transition-colors duration-200 font-mono tracking-wider block"
@@ -26,7 +26,7 @@ export default function VoyagerPage() {
         <h1 className="mt-5 text-5xl md:text-7xl font-light tracking-tight leading-none">
           <span className="text-white">One light-day</span>
           <br />
-          <span className="text-white/35">from home</span>
+          <span className="text-white/40">from home</span>
         </h1>
         <p className="mt-6 text-sm text-white/40 font-light leading-relaxed max-w-md">
           The farthest thing humans have ever sent anywhere. Launched in 1977, still transmitting.

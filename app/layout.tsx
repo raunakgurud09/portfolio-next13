@@ -18,17 +18,11 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "Next.js",
-    "React",
-    "Tailwind CSS",
-    "Server Components",
-    "Radix UI",
-  ],
+  keywords: ["Raunak Gurud", "software engineer", "TypeScript", "distributed systems", "Iden", "Voyager 1"],
   authors: [
     {
       name: "Raunak Gurud",
-      url: "https://raunakgurud.com",
+      url: "https://raunakgurud.vercel.app",
     },
   ],
   creator: "raunakgurud",
@@ -75,7 +69,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
     >
-      <body>
+      <body className={`${inter.className} antialiased`}>
         <ThemeProviders>
           {children}
           <Footer />

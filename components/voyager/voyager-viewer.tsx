@@ -10,7 +10,7 @@ import type { DragAxes } from "./voyager-canvas"
 const VoyagerCanvas = dynamic(() => import("./voyager-canvas"), { ssr: false })
 
 const EDGE_FADE = "radial-gradient(closest-side, #000 72%, transparent 100%)"
-const LABEL = "text-[10px] font-mono text-white/20 tracking-widest"
+const LABEL = "text-[10px] font-mono text-white/40 tracking-widest"
 
 function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(false)
@@ -122,7 +122,7 @@ export default function VoyagerViewer({ mode, className = "" }: VoyagerViewerPro
       <div className={`${LABEL} flex flex-wrap items-center gap-x-3 gap-y-1 -mt-4 md:-mt-10 relative`}>
         {webgl && ready && <span>{hint}</span>}
         {mode === "hero" && (
-          <Link href="/voyager" className="text-white/40 hover:text-white transition-colors duration-200">
+          <Link href="/voyager" className="text-white/60 hover:text-white transition-colors duration-200">
             Explore Voyager →
           </Link>
         )}

@@ -10,7 +10,7 @@ export const About = () => (
     transition={{ duration: 0.5, ease: "easeOut" }}
     viewport={{ once: true, margin: "-60px" }}
   >
-    <p className="text-[10px] font-mono text-white/20 tracking-widest">02 / Background</p>
+    <p className="text-[10px] font-mono text-white/40 tracking-widest">02 / Background</p>
     <p className="text-white/70 font-light leading-relaxed">
       Software engineer at{" "}
       <a href="https://idenhq.com" target="_blank" rel="noopener noreferrer" className="text-white hover:underline">

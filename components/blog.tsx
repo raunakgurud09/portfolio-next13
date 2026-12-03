@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { compareDesc, format, parseISO } from "date-fns"
 import { Post, allPosts } from "@/.contentlayer/generated"
 import Link from "next/link"
-import UnderlineLink from "./links/UnderlineLink"
+import ListRow from "@/components/list-row"
 
 export default function Blog() {
   const posts = allPosts
@@ -20,30 +20,24 @@ export default function Blog() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       viewport={{ once: true, margin: "-60px" }}
     >
-      <p className="text-[10px] font-mono text-white/20 tracking-widest">05 / Writing</p>
+      <p className="text-[10px] font-mono text-white/40 tracking-widest">05 / Writing</p>
       <div className="flex flex-col">
         {posts.map((post: Post) => (
-          <Link
+          <ListRow
             key={post._id}
             href={`/blog/${post.slugAsParams}`}
-            className="group relative flex items-baseline justify-between py-3 border-b border-white/5 transition-colors pl-3"
-          >
-            <span className="absolute left-0 top-0 h-full w-[2px] bg-white/0 group-hover:bg-white/30 transition-all duration-300" />
-            <span className="text-xs text-white/30 w-44 shrink-0 group-hover:text-white/50 transition-colors duration-300">
-              {format(parseISO(post.date), "MMM yyyy")}
-            </span>
-            <span className="text-sm text-white/70 group-hover:text-white transition-colors duration-300 flex-1">
-              {post.title}
-            </span>
-            <span className="text-xs text-white/20 group-hover:text-white/50 transition-colors duration-300 text-right tabular-nums">
-              {Math.floor(post.readingTime)} min
-            </span>
-          </Link>
+            date={format(parseISO(post.date), "MMM yyyy")}
+            title={post.title}
+            meta={`${Math.floor(post.readingTime)} min`}
+          />
         ))}
       </div>
-      <p className="text-xs text-white/25 pt-1 pl-3">
-        <UnderlineLink href="/blog">View all writing →</UnderlineLink>
-      </p>
+      <Link
+        href="/blog"
+        className="self-start pt-1 text-xs font-mono tracking-wider text-white/40 hover:text-white transition-colors duration-200"
+      >
+        All writing →
+      </Link>
     </motion.section>
   )
 }
