@@ -7,7 +7,7 @@ import Project from "@/components/project"
 
 export default function Home() {
   return (
-    <main className="flex flex-col w-full md:w-[768px] mx-auto space-y-16 text-white/80 pb-32 md:pl-8">
+    <main className="flex flex-col w-full md:w-[768px] mx-auto space-y-16 text-white/80 pb-32">
       <Main />
       <About />
       <Experience />

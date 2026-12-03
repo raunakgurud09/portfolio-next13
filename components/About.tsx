@@ -4,15 +4,15 @@ import { motion } from "framer-motion"
 
 export const About = () => (
   <motion.section
-    className="flex flex-col space-y-3 px-4 max-w-xl"
+    className="flex flex-col space-y-4 px-6 md:px-8"
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, ease: "easeOut" }}
     viewport={{ once: true, margin: "-60px" }}
   >
-    <h3 className="text-xs font-mono text-white/30 uppercase tracking-widest">Background</h3>
+    <p className="text-[10px] font-mono text-white/20 tracking-widest">02 / Background</p>
     <p className="text-white/70 font-light leading-relaxed">
-      Full stack engineer at{" "}
+      Software engineer at{" "}
       <a href="https://idenhq.com" target="_blank" rel="noopener noreferrer" className="text-white hover:underline">
         Iden
       </a>

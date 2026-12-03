@@ -14,13 +14,13 @@ export default function Blog() {
 
   return (
     <motion.section
-      className="flex flex-col space-y-3 px-4"
+      className="flex flex-col space-y-4 px-6 md:px-8"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       viewport={{ once: true, margin: "-60px" }}
     >
-      <h3 className="text-xs font-mono text-white/30 uppercase tracking-widest">Writing</h3>
+      <p className="text-[10px] font-mono text-white/20 tracking-widest">05 / Writing</p>
       <div className="flex flex-col">
         {posts.map((post: Post) => (
           <Link
@@ -41,7 +41,7 @@ export default function Blog() {
           </Link>
         ))}
       </div>
-      <p className="text-xs text-white/30 pt-1">
+      <p className="text-xs text-white/25 pt-1 pl-3">
         <UnderlineLink href="/blog">View all writing →</UnderlineLink>
       </p>
     </motion.section>

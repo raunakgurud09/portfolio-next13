@@ -9,7 +9,7 @@ export default function Main() {
       <div className="flex flex-col max-w-lg">
 
         <motion.p
-          className="text-[10px] font-mono text-white/20 tracking-widest uppercase mb-5"
+          className="text-[10px] font-mono text-white/20 tracking-widest mb-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.05 }}
