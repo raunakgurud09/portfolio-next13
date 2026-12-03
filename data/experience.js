@@ -2,7 +2,7 @@ export const experiences = [
   {
     _id: "1",
     date: "Apr 2024 - ongoing", // confirm exact month if different
-    position: "Full stack engineer",
+    position: "Software engineer",
     proof_of_work: "https://idenhq.com",
     place_of_work: "Iden",
     brief:
@@ -12,7 +12,7 @@ export const experiences = [
   {
     _id: "2",
     date: "Jun 2024 - Oct 2024", // confirm SARAL end date
-    position: "Software engineer",
+    position: "Frontend engineer",
     proof_of_work: "https://getsaral.com",
     place_of_work: "SARAL",
     brief:
