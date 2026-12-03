@@ -33,7 +33,7 @@ export default function VoyagerPage() {
         </p>
       </header>
 
-      <div className="mt-2 md:-mt-6">
+      <div className="mt-14 md:mt-16">
         <VoyagerViewer mode="page" className="w-full h-[320px] md:h-[480px]" />
       </div>
 

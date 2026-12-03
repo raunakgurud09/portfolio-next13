@@ -17,7 +17,9 @@ const RESUME_AUTOROTATE_MS = 2000
 // In the model's own units (metres): the bus sits just above the origin and the
 // RTG and science booms reach about 3.9 m either side of it.
 const BODY_CENTRE = new THREE.Vector3(0, 1.1, 0)
-const BODY_RADIUS = 4.1
+// 4.1 m fills the layout box; the canvas is 1.4x the box (see the viewer), so
+// 4.1 * 1.4 keeps the spacecraft the same size on screen with more room around it.
+const BODY_RADIUS = 5.74
 
 export type DragAxes = "free" | "horizontal" | "none"
 

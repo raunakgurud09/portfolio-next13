@@ -10,7 +10,7 @@ export default function Main() {
       <div className="flex flex-col max-w-lg">
 
         <motion.p
-          className="text-[10px] font-mono text-white/40 tracking-widest mb-5"
+          className="relative z-10 text-[10px] font-mono text-white/40 tracking-widest mb-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.05 }}
@@ -19,7 +19,7 @@ export default function Main() {
         </motion.p>
 
         <motion.h1
-          className="text-5xl md:text-7xl font-light tracking-tight leading-none"
+          className="relative z-10 text-5xl md:text-7xl font-light tracking-tight leading-none"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
@@ -30,7 +30,7 @@ export default function Main() {
         </motion.h1>
 
         <motion.p
-          className="text-sm text-white/40 font-light mt-6 leading-relaxed"
+          className="relative z-10 text-sm text-white/40 font-light mt-6 leading-relaxed"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
@@ -39,7 +39,7 @@ export default function Main() {
         </motion.p>
 
         <motion.div
-          className="flex items-center space-x-4 text-xs text-white/40 mt-8"
+          className="relative z-10 flex items-center space-x-4 text-xs text-white/40 mt-8"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}

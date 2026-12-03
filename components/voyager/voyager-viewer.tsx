@@ -9,7 +9,7 @@ import type { DragAxes } from "./voyager-canvas"
 // Three.js and the model are only ever fetched through this import.
 const VoyagerCanvas = dynamic(() => import("./voyager-canvas"), { ssr: false })
 
-const EDGE_FADE = "radial-gradient(closest-side, #000 72%, transparent 100%)"
+const EDGE_FADE = "radial-gradient(closest-side, #000 80%, transparent 100%)"
 const LABEL = "text-[10px] font-mono text-white/40 tracking-widest"
 
 function useMediaQuery(query: string): boolean {
@@ -99,10 +99,12 @@ export default function VoyagerViewer({ mode, className = "" }: VoyagerViewerPro
         ref={box}
         // Until the model is on screen the box is invisible, so it must not take clicks either.
         className={`relative transition-opacity duration-1000 ease-out ${ready ? "opacity-100" : "opacity-0 pointer-events-none"} ${className}`}
-        // The long booms run past the frame; fade the edges so they dissolve into the page.
-        style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}
         aria-hidden="true"
       >
+        {/* The drawing area bleeds 20% past the layout box on every side, so the long
+            booms and antennas run well clear of the spacecraft before the edge fade
+            dissolves them. The box itself still defines the layout. */}
+        <div className="absolute -inset-[20%]" style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}>
         {webgl && (
           <CanvasBoundary>
           <VoyagerCanvas
@@ -117,6 +119,7 @@ export default function VoyagerViewer({ mode, className = "" }: VoyagerViewerPro
           />
           </CanvasBoundary>
         )}
+        </div>
       </div>
 
       <div className={`${LABEL} flex flex-wrap items-center gap-x-3 gap-y-1 -mt-4 md:-mt-10 relative`}>

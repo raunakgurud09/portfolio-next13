@@ -71,8 +71,11 @@ export default function RootLayout({
     >
       <body className={`${inter.className} antialiased`}>
         <ThemeProviders>
-          {children}
-          <Footer />
+          {/* Clips the Voyager model's bleed at the viewport edge without creating a scroll container */}
+          <div className="overflow-x-clip">
+            {children}
+            <Footer />
+          </div>
         </ThemeProviders>
       </body>
     </html>
