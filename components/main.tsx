@@ -6,19 +6,31 @@ import { links } from "@/data/link"
 export default function Main() {
   return (
     <section className="relative w-full pt-28 pb-20 flex items-center px-6 md:px-8">
-      <div className="flex flex-col space-y-5 max-w-lg">
+      <div className="flex flex-col max-w-lg">
+
+        <motion.p
+          className="text-[10px] font-mono text-white/20 tracking-widest uppercase mb-5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+        >
+          01 / Raunak Gurud
+        </motion.p>
+
         <motion.h1
-          className="text-5xl md:text-7xl font-light tracking-tight text-white"
+          className="text-5xl md:text-7xl font-light tracking-tight leading-none"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
         >
-          Raunak Gurud
+          <span className="text-white">Raunak</span>
+          <br />
+          <span className="text-white/35">Gurud</span>
         </motion.h1>
 
         <motion.p
-          className="text-sm md:text-base text-white/40 font-light"
-          initial={{ opacity: 0, y: 16 }}
+          className="text-sm text-white/40 font-light mt-6 leading-relaxed"
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 }}
         >
@@ -26,17 +38,18 @@ export default function Main() {
         </motion.p>
 
         <motion.div
-          className="flex items-center space-x-3 text-sm text-white/40"
-          initial={{ opacity: 0, y: 16 }}
+          className="flex items-center space-x-4 text-xs text-white/35 mt-8"
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
         >
           <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">GitHub</a>
-          <span>·</span>
+          <span className="text-white/15">·</span>
           <a href={links.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">Twitter</a>
-          <span>·</span>
+          <span className="text-white/15">·</span>
           <a href={links.linkedIn} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">LinkedIn</a>
         </motion.div>
+
       </div>
     </section>
   )
