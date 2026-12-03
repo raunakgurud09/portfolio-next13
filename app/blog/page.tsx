@@ -102,7 +102,7 @@ export default function BlogPage() {
               <Link
                 key={post._id}
                 href={`/blog/${post.slugAsParams}`}
-                className="group relative flex items-baseline justify-between py-3 border-b border-white/5 hover:border-white/20 transition-colors pl-3"
+                className="group relative flex items-baseline justify-between py-3 border-b border-white/5 transition-colors pl-3"
               >
                 <span className="absolute left-0 top-0 h-full w-[2px] bg-white/0 group-hover:bg-white/30 transition-all duration-300" />
                 <span className="text-xs text-white/30 w-44 shrink-0 group-hover:text-white/50 transition-colors duration-300">
