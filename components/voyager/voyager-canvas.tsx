@@ -4,7 +4,7 @@
 // next/dynamic with ssr: false (see voyager-viewer.tsx) so no other route
 // pays for it.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei"
 import * as THREE from "three"
@@ -113,13 +113,16 @@ function Controls({ autoRotate, dragAxes }: { autoRotate: boolean; dragAxes: Dra
   const controls = useRef<any>(null)
   const dragging = useRef(false)
   const resumeAt = useRef(0)
-  const gl = useThree((s) => s.gl)
+  const eventTarget = useThree((s) => s.events.connected as HTMLElement | undefined)
 
-  // OrbitControls forces touch-action: none on the canvas, which would swallow
-  // page scrolling on touch screens. Hand vertical gestures back to the page.
-  useLayoutEffect(() => {
-    gl.domElement.style.touchAction = dragAxes === "free" ? "none" : dragAxes === "horizontal" ? "pan-y" : "auto"
-  }, [gl, dragAxes])
+  // fiber and OrbitControls both force touch-action: none on the element that
+  // receives pointer events (the wrapper div around the canvas), which swallows
+  // page scrolling on touch screens. Hand vertical gestures back to the page
+  // unless free dragging is on. Runs after OrbitControls' own effect.
+  useEffect(() => {
+    if (!eventTarget) return
+    eventTarget.style.touchAction = dragAxes === "free" ? "none" : dragAxes === "horizontal" ? "pan-y" : "auto"
+  }, [eventTarget, dragAxes])
 
   useFrame(() => {
     const c = controls.current

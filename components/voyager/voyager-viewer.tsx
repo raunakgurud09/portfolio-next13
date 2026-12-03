@@ -93,7 +93,7 @@ export default function VoyagerViewer({ mode, className = "" }: VoyagerViewerPro
         )}
       </div>
 
-      <div className={`${LABEL} flex flex-wrap items-center gap-x-3 gap-y-1 mt-2`}>
+      <div className={`${LABEL} flex flex-wrap items-center gap-x-3 gap-y-1 -mt-4 md:-mt-10 relative`}>
         {webgl && ready && <span>{hint}</span>}
         {mode === "hero" && (
           <Link href="/voyager" className="text-white/40 hover:text-white transition-colors duration-200">
