@@ -117,11 +117,13 @@ function Controls({ autoRotate, dragAxes }: { autoRotate: boolean; dragAxes: Dra
 
   // fiber and OrbitControls both force touch-action: none on the element that
   // receives pointer events (the wrapper div around the canvas), which swallows
-  // page scrolling on touch screens. Hand vertical gestures back to the page
-  // unless free dragging is on. Runs after OrbitControls' own effect.
+  // page scrolling on touch screens. Hand vertical gestures back to the page.
+  // Runs after OrbitControls' own effect.
   useEffect(() => {
     if (!eventTarget) return
-    eventTarget.style.touchAction = dragAxes === "free" ? "none" : dragAxes === "horizontal" ? "pan-y" : "auto"
+    // pan-y even when dragging is free: a mouse is unaffected by touch-action, and a
+    // finger on a touch-screen laptop then scrolls vertically and rotates horizontally.
+    eventTarget.style.touchAction = dragAxes === "none" ? "auto" : "pan-y"
   }, [eventTarget, dragAxes])
 
   useFrame(() => {
@@ -169,7 +171,8 @@ export default function VoyagerCanvas({ mode, paused, autoRotate, dragAxes, onRe
       camera={{ fov: 30, position: [0, 0.35, 4.3], near: 0.1, far: 50 }}
       className={draggable ? "cursor-grab active:cursor-grabbing" : onActivate ? "cursor-pointer" : undefined}
       onPointerDown={(e) => {
-        down.current = { x: e.clientX, y: e.clientY }
+        // Only a primary-button press (or a touch) can become a click.
+        down.current = e.button === 0 && e.isPrimary ? { x: e.clientX, y: e.clientY } : null
       }}
       onPointerUp={(e) => {
         const start = down.current

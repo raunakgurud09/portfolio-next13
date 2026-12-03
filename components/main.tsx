@@ -54,10 +54,11 @@ export default function Main() {
         {/* Voyager 1 — in flow under the links on phones; from md up it sits to the
             right of the name and may run past the 768px column into the margin.
             --voyager-size shrinks with the viewport so it never reaches the text
-            (which ends ~270px into the column) or the viewport edge. */}
+            (which ends ~270px into the column) or the viewport edge; the 24px
+            of slack covers a classic scrollbar, which 100vw includes. */}
         <motion.div
           className="mt-10 md:mt-0 md:absolute md:left-[300px] md:top-1/2 md:-translate-y-1/2"
-          style={{ "--voyager-size": "min(480px, calc(100vw - 308px - max(0px, (100vw - 768px) / 2)))" } as React.CSSProperties}
+          style={{ "--voyager-size": "min(480px, calc(100vw - 324px - max(0px, (100vw - 768px) / 2)))" } as React.CSSProperties}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }}

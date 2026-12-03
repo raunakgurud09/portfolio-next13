@@ -103,7 +103,7 @@ export const sections: VoyagerSection[] = [
     body: [
       "That is what Voyager's computers process. A modern smartphone manages more than 14 billion.",
       "The spacecraft weighed 815 kg at launch. It talks to Earth through a 3.7-meter dish at 160 bits per second, powered by three plutonium generators that put out about 4 watts less every year.",
-      "To stretch that power, instruments have been switched off one by one. Of 11 original science experiments, NASA lists three as still active.",
+      "To stretch that power, instruments, heaters and other systems have been switched off one by one.",
     ],
     sourceIds: ["faq", "spacecraft", "fact-sheet"],
   },

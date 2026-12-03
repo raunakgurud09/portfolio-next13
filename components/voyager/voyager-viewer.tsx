@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import type { DragAxes } from "./voyager-canvas"
 
 // Three.js and the model are only ever fetched through this import.
@@ -24,12 +24,33 @@ function useMediaQuery(query: string): boolean {
   return matches
 }
 
+// Probed once per page load. The throwaway context is released straight away:
+// browsers cap live WebGL contexts, and one leaked probe per mount would
+// eventually evict the real renderer after enough navigations.
+let webglSupport: boolean | undefined
 function hasWebGL(): boolean {
+  if (webglSupport !== undefined) return webglSupport
   try {
     const canvas = document.createElement("canvas")
-    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"))
+    const gl = (canvas.getContext("webgl2") || canvas.getContext("webgl")) as WebGLRenderingContext | null
+    gl?.getExtension("WEBGL_lose_context")?.loseContext()
+    webglSupport = !!gl
   } catch {
-    return false
+    webglSupport = false
+  }
+  return webglSupport
+}
+
+/** Anything that goes wrong in the 3D layer (the code chunk failing to load, the
+ *  renderer failing to start, an error inside the scene) must cost the visitor
+ *  only the model, never the page. */
+class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
   }
 }
 
@@ -76,20 +97,25 @@ export default function VoyagerViewer({ mode, className = "" }: VoyagerViewerPro
     <div className="flex flex-col" data-voyager-viewer={mode}>
       <div
         ref={box}
-        className={`relative transition-opacity duration-1000 ease-out ${ready ? "opacity-100" : "opacity-0"} ${className}`}
+        // Until the model is on screen the box is invisible, so it must not take clicks either.
+        className={`relative transition-opacity duration-1000 ease-out ${ready ? "opacity-100" : "opacity-0 pointer-events-none"} ${className}`}
         // The long booms run past the frame; fade the edges so they dissolve into the page.
         style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}
         aria-hidden="true"
       >
         {webgl && (
+          <CanvasBoundary>
           <VoyagerCanvas
             mode={mode}
             paused={!onScreen || !tabVisible}
             autoRotate={!reducedMotion}
             dragAxes={dragAxes}
             onReady={onReady}
-            onActivate={mode === "hero" ? onActivate : undefined}
+            // fiber gives its wrapper pointer-events: auto, so the invisible box would
+            // still receive clicks; only navigate once the model is actually showing.
+            onActivate={mode === "hero" && ready ? onActivate : undefined}
           />
+          </CanvasBoundary>
         )}
       </div>
 
