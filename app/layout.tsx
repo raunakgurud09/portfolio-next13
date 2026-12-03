@@ -1,6 +1,6 @@
 import '@/styles/globals.css'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
 import { siteConfig } from '@/config/site'
 
@@ -18,24 +18,14 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "Next.js",
-    "React",
-    "Tailwind CSS",
-    "Server Components",
-    "Radix UI",
-  ],
+  keywords: ["Raunak Gurud", "software engineer", "TypeScript", "distributed systems", "Iden", "Voyager 1"],
   authors: [
     {
       name: "Raunak Gurud",
-      url: "https://raunakgurud.com",
+      url: "https://raunakgurud.vercel.app",
     },
   ],
   creator: "raunakgurud",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
-  ],
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -60,6 +50,13 @@ export const metadata: Metadata = {
 }
 
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "white" },
+    { media: "(prefers-color-scheme: dark)", color: "black" },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -70,11 +67,15 @@ export default function RootLayout({
       suppressHydrationWarning
       className={` scroll-smooth`}
       lang="en"
+      data-scroll-behavior="smooth"
     >
-      <body>
+      <body className={`${inter.className} antialiased`}>
         <ThemeProviders>
-          {children}
-          <Footer />
+          {/* Clips the Voyager model's bleed at the viewport edge without creating a scroll container */}
+          <div className="overflow-x-clip">
+            {children}
+            <Footer />
+          </div>
         </ThemeProviders>
       </body>
     </html>

@@ -6,15 +6,15 @@ import Link from "next/link"
 import Image from "next/image"
 
 interface PostPageProps {
-  params: { slug: string[] }
+  params: Promise<{ slug: string[] }>
 }
 
-async function getPostFromParams(params: any) {
-  const slug = params?.slug?.join("/")
+async function getPostFromParams(params: PostPageProps["params"]) {
+  const slug = (await params)?.slug?.join("/")
   return allPosts.find((post) => post.slugAsParams === slug) ?? null
 }
 
-export async function generateStaticParams(): Promise<PostPageProps["params"][]> {
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return allPosts.map((post) => ({
     slug: post?.slugAsParams.split("/"),
   }))
@@ -38,16 +38,16 @@ export default async function PostLayout({ params }: PostPageProps) {
 
       {/* Meta */}
       <div className="flex flex-col space-y-4">
-        <p className="text-xs font-mono text-white/30 uppercase tracking-widest">
+        <p className="text-[10px] font-mono text-white/40 tracking-widest">
           {format(parseISO(post.date), "MMMM d, yyyy")}
           <span className="mx-2">·</span>
           {Math.floor(post.readingTime)} min read
         </p>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+        <h1 className="text-4xl md:text-5xl font-light tracking-tight text-white leading-[1.1]">
           {post.title}
         </h1>
         {post.description && (
-          <p className="text-white/50 font-light text-base md:text-lg leading-relaxed">
+          <p className="text-white/50 font-light text-base md:text-lg leading-relaxed max-w-xl">
             {post.description}
           </p>
         )}
